@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # --- Backend ---
+  argus-api:
+    build:
+      context: .
+      dockerfile: src/Argus.Api/Dockerfile
+    ports:
+      - "5000:8080" # ASP.NET Core 8 defaults to 8080
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=db;Database=argus;Username=argus;Password=password
+    depends_on:
+      - db
+      - ollama
+
+  # --- Database ---
+  db:
+    image: ankane/pgvector
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: argus
+      POSTGRES_USER: argus
+      POSTGRES_PASSWORD: password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # --- AI ---
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    # Note: To use gpt-oss:20b, you must 'docker exec -it ollama ollama pull gpt-oss:20b' manually after start
+
+  # --- Frontend (Optional in dev, but let's include for completeness) ---
+  # Usually frontend runs via npm run dev for HMR, but for "full stack docker":
+  # We would need a Dockerfile for frontend too. I'll skip it for now and assume npm start.
+
+volumes:
+  pgdata:
+  ollama:

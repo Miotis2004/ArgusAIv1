@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Argus.Core -> /app/src/Argus.Core/bin/Debug/net10.0/Argus.Core.dll
+  Argus.Infrastructure -> /app/src/Argus.Infrastructure/bin/Debug/net10.0/Argus.Infrastructure.dll
+  Argus.Api -> /app/src/Argus.Api/bin/Debug/net10.0/Argus.Api.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:03.24
